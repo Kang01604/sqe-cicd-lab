@@ -1,0 +1,39 @@
+# Jenkins + SonarQube for the SQE final project.
+# Both containers share the default compose network, so Jenkins reaches SonarQube at
+# http://sonarqube:9000 and SonarQube reaches Jenkins at http://jenkins:8080.
+services:
+  jenkins:
+    build: ./jenkins
+    container_name: jenkins
+    # root so the pipeline can use the mounted Docker socket without group setup (lab only)
+    user: root
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      # Jenkins runs docker build / docker run on the Codespace's Docker engine,
+      # so deployed app containers publish their ports (8081-8084) on the Codespace
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  sonarqube:
+    image: sonarqube:community
+    container_name: sonarqube
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    environment:
+      # Codespaces may not allow raising vm.max_map_count, which SonarQube's
+      # embedded Elasticsearch normally requires; these two settings remove that need
+      SONAR_ES_BOOTSTRAP_CHECKS_DISABLE: "true"
+      SONAR_SEARCH_JAVAADDITIONALOPTS: "-Dnode.store.allow_mmap=false"
+    volumes:
+      - sonarqube_data:/opt/sonarqube/data
+      - sonarqube_extensions:/opt/sonarqube/extensions
+      - sonarqube_logs:/opt/sonarqube/logs
+
+volumes:
+  jenkins_home:
+  sonarqube_data:
+  sonarqube_extensions:
+  sonarqube_logs:

@@ -1,0 +1,21 @@
+{
+  "name": "SQE CI/CD Lab (Jenkins + SonarQube)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "16gb"
+  },
+  "forwardPorts": [8080, 9000, 8081, 8082, 8083, 8084],
+  "portsAttributes": {
+    "8080": { "label": "Jenkins" },
+    "9000": { "label": "SonarQube" },
+    "8081": { "label": "App DEV" },
+    "8082": { "label": "App TEST" },
+    "8083": { "label": "App ACC" },
+    "8084": { "label": "App PROD" }
+  },
+  "postStartCommand": "bash scripts/start.sh"
+}

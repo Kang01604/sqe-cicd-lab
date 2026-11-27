@@ -1,0 +1,11 @@
+workflow-aggregator
+workflow-multibranch
+git
+github-branch-source
+credentials-binding
+pipeline-stage-view
+pipeline-graph-view
+timestamper
+nodejs
+sonar
+copyartifact
